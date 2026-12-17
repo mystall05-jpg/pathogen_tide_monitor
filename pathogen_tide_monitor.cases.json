@@ -1,0 +1,87 @@
+{
+  "cases": [
+    {
+      "call": "ingest_sequencing_data",
+      "args": [
+        {
+          "samples": [
+            {
+              "id": "s1",
+              "viral_load": 120
+            },
+            {
+              "id": "s2",
+              "viral_load": 80
+            }
+          ],
+          "timestamp": "2024-12-01T10:00:00Z"
+        }
+      ],
+      "setup": [],
+      "expect": {
+        "type": "equals",
+        "value": "ok"
+      }
+    },
+    {
+      "call": "predict_outbreak_cluster",
+      "args": [
+        {
+          "region": "downtown",
+          "viral_load_threshold": 100
+        }
+      ],
+      "setup": [],
+      "expect": {
+        "type": "equals",
+        "value": "ok"
+      }
+    },
+    {
+      "call": "generate_public_alert",
+      "args": [
+        {
+          "region": "downtown",
+          "severity": "high"
+        }
+      ],
+      "setup": [],
+      "expect": {
+        "type": "equals",
+        "value": "ok"
+      }
+    },
+    {
+      "call": "estimate_reproduction_metrics",
+      "args": [
+        [
+          100.0,
+          200.0,
+          400.0
+        ],
+        5.0
+      ],
+      "setup": [],
+      "expect": {
+        "type": "contains",
+        "value": "effective_rt"
+      }
+    },
+    {
+      "call": "estimate_reproduction_metrics",
+      "args": [
+        [
+          400.0,
+          200.0,
+          100.0
+        ],
+        5.0
+      ],
+      "setup": [],
+      "expect": {
+        "type": "contains",
+        "value": "growth_rate_r"
+      }
+    }
+  ]
+}
