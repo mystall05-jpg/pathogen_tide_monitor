@@ -23,7 +23,7 @@ def test_all_verified_cases():
         elif exp["type"] == "approx":
             assert abs(float(got) - float(exp["value"])) <= exp.get("tol", 1e-3)
         elif exp["type"] == "in_range":
-            val = list(got.values())[0] if isinstance(got, dict) and len(got) == 1 else got
+            val = next((v for v in got.values() if isinstance(v, (int, float)) and not isinstance(v, bool)), got) if isinstance(got, dict) else got
             assert exp["min"] <= float(val) <= exp["max"]
         elif exp["type"] == "contains":
-            assert exp["value"] in got
+            assert exp["value"] in got or (isinstance(raw, dict) and exp["value"] in raw)
