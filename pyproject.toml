@@ -1,0 +1,21 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "pocket-pathogen-tide-monitor"
+version = "0.1.0"
+description = "Pathogen tide monitor — zero-dependency pathogen surge surveillance engine"
+readme = "README.md"
+requires-python = ">=3.10"
+license = {text = "MIT"}
+authors = [{name = "Sherwin Paponette"}]
+keywords = ["pathogen", "epidemiology", "surveillance", "monitoring"]
+
+[project.urls]
+Homepage = "https://github.com/mystall05-jpg/pathogen_tide_monitor"
+Source = "https://github.com/mystall05-jpg/pathogen_tide_monitor"
+Issues = "https://github.com/mystall05-jpg/pathogen_tide_monitor/issues"
+
+[tool.setuptools]
+py-modules = ["pathogen_tide_monitor"]
